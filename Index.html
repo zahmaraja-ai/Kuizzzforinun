@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuis Asmara 💕</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding: 50px;
+      color: #fff;
+    }
+    .box {
+      background: rgba(0,0,0,0.3);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+    button {
+      background: #ff4b5c;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff1e38;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>💖 Kuis Kecil-Kecilan 💖</h1>
+  <p id="question"></p>
+  <div id="answers"></div>
+</div>
+
+<script>
+  const quiz = [
+    {
+      question: "Pertama kali kita ketemu dimana bup?",
+      answers: [
+        "Kostan",
+        "Rumah",
+        "Tenpat Iblis Kumpul"
+      ],
+      correct: 2
+    },
+    {
+      question: "Kalau kita lagi berantem, apa yang aku lakuin?",
+      answers: [
+        "Bujuk kamu",
+        "Nyamperin kamu",
+        "Tunggu kamu enakan"
+      ],
+      correct: 0
+    },
+    {
+      question: "Seberapa sayang aku ke kamu?",
+      answers: [
+        "B aja",
+        "Sayang Aja",
+        "Sayang Bat Buset gila kali❤️"
+      ],
+      correct: 2
+    }
+  ];
+
+  let index = 0;
+
+  function loadQuiz() {
+    document.getElementById("question").innerText = quiz[index].question;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    quiz[index].answers.forEach((answer, i) => {
+      const btn = document.createElement("button");
+      btn.innerText = answer;
+      btn.onclick = () => nextQuestion(i);
+      answersDiv.appendChild(btn);
+    });
+  }
+
+  function nextQuestion(answer) {
+    index++;
+    if (index < quiz.length) {
+      loadQuiz();
+    } else {
+      document.querySelector(".box").innerHTML = `
+        <h1>💘 CIE LULUS 💘</h1>
+        <p>Makasih ya udah mau dan stay sama w 🥰</p>
+        <p>Aku sayang kamu inun ❤️</p>
+      `;
+    }
+  }
+
+  loadQuiz();
+</script>
+
+</body>
+</html>
